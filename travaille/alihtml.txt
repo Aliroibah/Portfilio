@@ -1,0 +1,58 @@
+somme([], 0).
+somme([T|Q], S) :- somme(Q, Sq), S is T + Sq
+
+
+
+
+length([], 0).
+length([_|Tail], Length) :- length(Tail, TailLength), Length is TailLength
++ 1.
+
+
+element_present(Element, [Element|_]).
+element_present(Element, [_|Tail]) :- element_present(Element, Tail).
+
+
+ajouter_element(Element, [Head|Tail], [Head|NewTail]) :-
+ajouter_element(Element, Tail, NewTail).
+
+
+supprime_toutes(_, [], []).
+supprime_toutes(X, [X|T], Result) :- !, supprime_toutes(X, T, Result).
+supprime_toutes(X, [H|T], [H|Result]) :- supprime_toutes(X, T, Result).
+
+
+
+concat([], L, L).
+concat([H|T1], L2, [H|Result]) :- concat(T1, L2, Result).
+
+
+
+supprime_doublons([], []).
+supprime_doublons([H|T], Result) :- member(H, T), !,
+supprime_doublons(T, Result).
+supprime_doublons([H|T], [H|Result]) :- supprime_doublons(T, Result).
+
+
+palindrome([]).
+palindrome([_]).
+palindrome([H|T]) :- dernier(T, H), supprime_dernier(T, Reste),
+palindrome(Reste).
+dernier([X], X).
+dernier([_|T], X) :- dernier(T, X).
+supprime_dernier([_], []).
+supprime_dernier([H|T], [H|Reste]) :- supprime_dernier(T, Reste).
+
+
+partition(_, [], [], []).
+partition(X, [H|T], [H|LinfX], LsupX) :- H < X, partition(X, T, LinfX,
+LsupX).
+partition(X, [H|T], LinfX, [H|LsupX]) :- H >= X, partition(X, T, LinfX,
+LsupX).
+
+dfs_path(S,G,[S,G]):- arc(S,G).
+dfs_path(S,G,[S|P]):- arc(S,E),dfs_path(E,G,P),\member(S,T).
+
+
+
+
